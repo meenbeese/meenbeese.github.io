@@ -810,7 +810,11 @@
                         <T label="projects.howItsMade" />
                     </h4>
                     <p class="mt-1 text-sm leading-relaxed text-on-surface-variant">
-                        <T label="projects.detailsPlaceholder" />
+                        {#if project.implementationKey}
+                            <T label={project.implementationKey} />
+                        {:else}
+                            <T label="projects.detailsPlaceholder" />
+                        {/if}
                     </p>
                 {/if}
             </div>
@@ -1109,10 +1113,6 @@
             </button>
         </div>
     </div>
-
-    <p class="mx-auto mt-6 max-w-2xl text-sm text-on-surface-variant">
-        <T label="contact.location" />
-    </p>
 
     <div aria-live="polite" role="status" class="sr-only">
         {#if copied}

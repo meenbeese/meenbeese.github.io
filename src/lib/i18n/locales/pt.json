@@ -37,8 +37,7 @@
         "myLinkedin": "Meu LinkedIn",
         "copyEmail": "Copiar e-mail",
         "copyLink": "Copiar URL do LinkedIn",
-        "copied": "Copiado",
-        "location": "Toronto (EST) · Costumo responder em um dia"
+        "copied": "Copiado"
     },
     "levels": {
         "proficient": "Avançado",
@@ -46,9 +45,9 @@
         "familiar": "Básico"
     },
     "projects": {
-        "one": "Projeto Um",
-        "two": "Projeto Dois",
-        "three": "Projeto Três",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "No ar"
     },
     "footer": { "rights": "© 2026 Kuzey Bilgin. Todos os direitos reservados." }

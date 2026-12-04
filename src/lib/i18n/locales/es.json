@@ -37,8 +37,7 @@
         "myLinkedin": "Mi LinkedIn",
         "copyEmail": "Copiar correo electrónico",
         "copyLink": "Copiar URL de LinkedIn",
-        "copied": "Copiado",
-        "location": "Toronto (EST) · Suelo responder en un día"
+        "copied": "Copiado"
     },
     "levels": {
         "proficient": "Avanzado",
@@ -46,9 +45,9 @@
         "familiar": "Familiar"
     },
     "projects": {
-        "one": "Proyecto Uno",
-        "two": "Proyecto Dos",
-        "three": "Proyecto Tres",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "En vivo"
     },
     "footer": {

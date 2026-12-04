@@ -39,8 +39,7 @@
         "copyEmail": "Copy email address",
         "copyLink": "Copy LinkedIn URL",
         "copyDiscord": "Copy Discord profile URL",
-        "copied": "Copied",
-        "location": "Toronto (EST) · I usually reply within a day"
+        "copied": "Copied"
     },
     "levels": {
         "proficient": "Proficient",
@@ -48,18 +47,21 @@
         "familiar": "Familiar"
     },
     "projects": {
-        "one": "Project One",
-        "two": "Project Two",
-        "three": "Project Three",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "Live",
         "showDetails": "Show details",
         "hideDetails": "Hide details",
         "whatItDoes": "What it does",
         "howItsMade": "How it's implemented",
         "detailsPlaceholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
-        "oneDetails": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "twoDetails": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "threeDetails": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "oneDetails": "Tobro is a desktop Tor client for Windows, macOS, and Linux. It provides one-click Tor connections, local SOCKS5, HTTP CONNECT, and DNS proxies, bridge and pluggable-transport support, onion-service hosting, and optional Kindness Mode for running a Snowflake proxy. Users can also rotate identities and configure network routes.",
+        "oneImplementation": "Tobro is a Rust and Tauri desktop app built around the embedded Arti Tor client. A separate tobrod daemon manages connectivity independently of the GUI and communicates with it over local JSON-RPC. The tobroctl Rust CLI provides headless control and scripting across macOS, Windows, and Linux.",
+        "twoDetails": "Nimtop is a fast, cross-platform process monitor for Windows, macOS, and Linux, offering an interactive, htop-like view of running processes. Browse, search, filter, sort, and inspect processes, switch to a process-tree view, or narrow results by PID, name, or user. Optional Vi-style commands provide keyboard-driven search, sorting, process management, and command execution for more advanced users.",
+        "twoImplementation": "Implemented in Nim 2.x as a fast native executable, Nimtop collects process and system information through platform-specific APIs, including macOS system interfaces and a Windows backend. Its terminal UI supports interactive process lists, filtering, searching, sorting, and optional Vi-style commands. Nimble manages dependencies, tests, and release builds across Windows, macOS, and Linux.",
+        "threeDetails": "Pax is a cross-platform Go command-line tool for building, converting, and inspecting software packages without relying on a specific workflow. It turns directories and supported package formats into Debian, RPM, Alpine, macOS, Arch, tar, ZIP, and many other package types. It also supports ecosystem inputs from npm, RubyGems, Python, CPAN, PEAR, virtual environments, and more.",
+        "threeImplementation": "Pax is a Go CLI for Linux and macOS with cross-platform release archives. It parses source and destination formats, stages package contents, and renders metadata and script templates with native Go texts or templates. Format-specific tools run only when needed. Make and GitHub Actions handle builds, tests, vetting, docs, containers, RPM signing, and releases."
     },
     "footer": { "rights": "© 2026 Kuzey Bilgin. All rights reserved." }
 }

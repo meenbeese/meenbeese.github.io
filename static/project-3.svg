@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="Red crown">
+  <g fill="none" fill-rule="evenodd" transform="translate(173 190) scale(.68)">
+    <path
+      d="M190 690 110 330l270 190 160-315 160 315 270-190-80 360H190Z"
+      fill="#d72638"
+      stroke="#8f1422"
+      stroke-width="38"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M190 690h700v185H190z"
+      fill="#c81d32"
+      stroke="#8f1422"
+      stroke-width="38"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M250 690h580v52H250z"
+      fill="#ef4a5b"
+    />
+
+    <circle cx="110" cy="330" r="54" fill="#d72638" stroke="#8f1422" stroke-width="32"/>
+    <circle cx="540" cy="205" r="64" fill="#d72638" stroke="#8f1422" stroke-width="32"/>
+    <circle cx="970" cy="330" r="54" fill="#d72638" stroke="#8f1422" stroke-width="32"/>
+    <circle cx="420" cy="800" r="24" fill="#8f1422"/>
+    <circle cx="540" cy="800" r="24" fill="#8f1422"/>
+    <circle cx="660" cy="800" r="24" fill="#8f1422"/>
+  </g>
+</svg>

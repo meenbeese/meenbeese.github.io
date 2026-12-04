@@ -37,8 +37,7 @@
         "myLinkedin": "내 LinkedIn",
         "copyEmail": "이메일 주소 복사",
         "copyLink": "LinkedIn URL 복사",
-        "copied": "복사됨",
-        "location": "토론토 (EST) · 보통 하루 안에 답장합니다"
+        "copied": "복사됨"
     },
     "levels": {
         "proficient": "능숙",
@@ -46,9 +45,9 @@
         "familiar": "기본"
     },
     "projects": {
-        "one": "프로젝트 1",
-        "two": "프로젝트 2",
-        "three": "프로젝트 3",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "라이브"
     },
     "footer": { "rights": "© 2026 Kuzey Bilgin. 모든 권리 보유." }

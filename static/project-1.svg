@@ -1,0 +1,43 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1080 1080"
+    role="img"
+    aria-label="Green armor chestplate"
+>
+    <g
+        transform="translate(97.2 115.2) scale(.82)"
+        stroke="#174a2a"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+    >
+        <path
+            d="M398 270 470 225h140l72 45 132 38-42 174-36 128c-26 82-101 149-196 205-95-56-170-123-196-205l-36-128-42-174 132-38Z"
+            fill="#3b9b57"
+            stroke-width="36"
+        />
+
+        <path
+            d="M470 225q70 60 140 0l-30 78q-40 24-80 0l-30-78Z"
+            fill="#24733d"
+            stroke-width="24"
+        />
+
+        <path
+            d="M400 338 320 328l-70-20 36 150 113 38 55-86Z"
+            fill="#3b9b57"
+            stroke-width="24"
+        />
+
+        <path
+            d="M680 338l80-10 70-20-36 150-113 38-55-86Z"
+            fill="#3b9b57"
+            stroke-width="24"
+        />
+
+        <path
+            d="M433 347q107 44 214 0l-8 360q-99 30-198 0Z"
+            fill="#72cf82"
+            stroke-width="24"
+        />
+    </g>
+</svg>

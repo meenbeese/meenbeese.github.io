@@ -37,8 +37,7 @@
         "myLinkedin": "मेरा LinkedIn",
         "copyEmail": "ईमेल पता कॉपी करें",
         "copyLink": "LinkedIn URL कॉपी करें",
-        "copied": "कॉपी हो गया",
-        "location": "टोरंटो (EST) · आमतौर पर एक दिन में जवाब देता हूँ"
+        "copied": "कॉपी हो गया"
     },
     "levels": {
         "proficient": "निपुण",
@@ -46,9 +45,9 @@
         "familiar": "परिचित"
     },
     "projects": {
-        "one": "प्रोजेक्ट एक",
-        "two": "प्रोजेक्ट दो",
-        "three": "प्रोजेक्ट तीन",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "लाइव"
     },
     "footer": { "rights": "© 2026 Kuzey Bilgin. सर्वाधिकार सुरक्षित।" }

@@ -37,8 +37,7 @@
         "myLinkedin": "LinkedInプロフィール",
         "copyEmail": "メールアドレスをコピー",
         "copyLink": "LinkedInのURLをコピー",
-        "copied": "コピーしました",
-        "location": "トロント (EST) · 通常1日以内に返信します"
+        "copied": "コピーしました"
     },
     "levels": {
         "proficient": "熟練",
@@ -46,9 +45,9 @@
         "familiar": "基礎的"
     },
     "projects": {
-        "one": "プロジェクト一",
-        "two": "プロジェクト二",
-        "three": "プロジェクト三",
+        "one": "Tobro",
+        "two": "Nimtop",
+        "three": "Pax",
         "live": "デモ"
     },
     "footer": { "rights": "© 2026 Kuzey Bilgin. 全著作権所有。" }
