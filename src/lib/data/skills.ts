@@ -1,11 +1,11 @@
 export const frontendSkills = [
     { name: 'HTML/CSS', levelKey: 'levels.proficient' },
-    { name: 'React.js', levelKey: 'levels.comfortable' },
-    { name: 'Next.js', levelKey: 'levels.comfortable' },
+    { name: 'React', levelKey: 'levels.comfortable' },
+    { name: 'Next', levelKey: 'levels.comfortable' },
     { name: 'Svelte', levelKey: 'levels.comfortable' },
-    { name: 'Tailwind CSS', levelKey: 'levels.comfortable' },
-    { name: 'Material UI', levelKey: 'levels.familiar' },
-    { name: 'Alpine.js', levelKey: 'levels.familiar' },
+    { name: 'Tailwind', levelKey: 'levels.comfortable' },
+    { name: 'Alpine', levelKey: 'levels.familiar' },
+    { name: 'Astro', levelKey: 'levels.familiar' },
 ];
 
 export const backendSkills = [

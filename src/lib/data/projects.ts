@@ -1,6 +1,8 @@
 export const projects = [
     {
-        titleKey: 'projects.one',
+        name: 'tobro',
+        taglineKey: 'projects.oneTagline',
+        tags: ['Rust', 'Tauri'],
         detailsKey: 'projects.oneDetails',
         implementationKey: 'projects.oneImplementation',
         img: '/project-1.svg',
@@ -8,7 +10,9 @@ export const projects = [
         live: 'https://github.com/meenbeese/tobro/releases/latest',
     },
     {
-        titleKey: 'projects.two',
+        name: 'nimtop',
+        taglineKey: 'projects.twoTagline',
+        tags: ['Nim', 'TUI'],
         detailsKey: 'projects.twoDetails',
         implementationKey: 'projects.twoImplementation',
         img: '/project-2.svg',
@@ -16,7 +20,9 @@ export const projects = [
         live: 'https://nimble.directory/pkg/nimtop',
     },
     {
-        titleKey: 'projects.three',
+        name: 'pax',
+        taglineKey: 'projects.threeTagline',
+        tags: ['Go', 'CLI'],
         detailsKey: 'projects.threeDetails',
         implementationKey: 'projects.threeImplementation',
         img: '/project-3.svg',

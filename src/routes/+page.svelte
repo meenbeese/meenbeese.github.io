@@ -1,6 +1,5 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { cubicOut } from 'svelte/easing';
     import { _, locale } from 'svelte-i18n';
 
     import {
@@ -8,9 +7,8 @@
         CheckRegular,
         CloseRegular,
         CopyRegular,
+        DownSmallRegular,
         EarthRegular,
-        FullscreenExitRegular,
-        FullscreenRegular,
         LeftRegular,
         MailRegular,
         MenuRegular,
@@ -41,44 +39,8 @@
     let copied: 'email' | 'linkedin' | 'discord' | null = $state(null);
     let expandedIndex = $state<number | null>(null);
 
-    type RevealOrigin = 'left' | 'center' | 'right';
-
-    let revealOrigin = $state<RevealOrigin>('left');
-
-    function originFor(index: number): RevealOrigin {
-        if (index <= 0) return 'left';
-        if (index >= projects.length - 1) return 'right';
-        return 'center';
-    }
-
     function toggleProject(index: number) {
-        if (expandedIndex === index) {
-            expandedIndex = null;
-        } else {
-            expandedIndex = index;
-            revealOrigin = originFor(index);
-        }
-    }
-
-    let expandedProject = $derived(
-        expandedIndex !== null ? (projects[expandedIndex] ?? null) : null,
-    );
-
-    let filledCells = $derived(
-        projects.map((_, idx) => idx).filter((idx) => idx !== expandedIndex),
-    );
-
-    function reveal(_node: Element, { origin = 'left' as RevealOrigin, duration = 300 } = {}) {
-        return {
-            duration,
-            easing: cubicOut,
-            css: (t: number) => {
-                const p = (1 - t) * 100;
-                if (origin === 'right') return `clip-path: inset(0 0 0 ${p}%);`;
-                if (origin === 'center') return `clip-path: inset(0 ${p / 2}% 0 ${p / 2}%);`;
-                return `clip-path: inset(0 ${p}% 0 0);`;
-            },
-        };
+        expandedIndex = expandedIndex === index ? null : index;
     }
 
     const emailAddress = 'kuzeybilgin@proton.me';
@@ -246,18 +208,10 @@
         };
         window.addEventListener('keydown', onKeyDown);
 
-        const mobileQuery = window.matchMedia('(max-width: 639px)');
-        const syncMobile = () => {
-            if (mobileQuery.matches) expandedIndex = null;
-        };
-        syncMobile();
-        mobileQuery.addEventListener('change', syncMobile);
-
         return () => {
             observer.disconnect();
             window.removeEventListener('hashchange', onHashChange);
             window.removeEventListener('keydown', onKeyDown);
-            mobileQuery.removeEventListener('change', syncMobile);
         };
     });
 </script>
@@ -793,148 +747,152 @@
         <T label="sections.projects" />
     </h2>
 
-    <div
-        class="relative mx-auto grid max-w-5xl grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3"
-    >
-        {#snippet sectionBody(project: (typeof projects)[number], which: 'what' | 'how')}
-            <div>
-                {#if which === 'what'}
-                    <h4 class="text-sm font-semibold text-on-surface">
-                        <T label="projects.whatItDoes" />
-                    </h4>
-                    <p class="mt-1 text-sm leading-relaxed text-on-surface-variant">
-                        <T label={project.detailsKey} />
-                    </p>
-                {:else}
-                    <h4 class="text-sm font-semibold text-on-surface">
-                        <T label="projects.howItsMade" />
-                    </h4>
-                    <p class="mt-1 text-sm leading-relaxed text-on-surface-variant">
-                        {#if project.implementationKey}
-                            <T label={project.implementationKey} />
-                        {:else}
-                            <T label="projects.detailsPlaceholder" />
-                        {/if}
-                    </p>
-                {/if}
-            </div>
-        {/snippet}
+    <div class="mx-auto flex max-w-5xl flex-col gap-3">
         {#each projects as project, i}
             {@const expanded = expandedIndex === i}
             <article
-                class={`group relative flex flex-col overflow-hidden rounded-2xl border border-outline/20 bg-surface
-               shadow-sm transition duration-300 ease-out ${expanded ? 'border-outline/50 shadow-md' : 'motion-safe:hover:-translate-y-1 hover:shadow-md hover:border-outline/50'}`}
+                class={`group relative overflow-hidden rounded-2xl border bg-surface shadow-sm transition duration-300 ease-out ${
+                    expanded
+                        ? 'border-outline/50 shadow-md'
+                        : 'border-outline/20 hover:border-outline/40 hover:shadow-md'
+                }`}
             >
-                <div class="relative h-44 w-full shrink-0 overflow-hidden bg-surface-variant">
-                    <img
-                        src={project.img}
-                        width="1080"
-                        height="1080"
-                        loading="lazy"
-                        alt={$_(project.titleKey)}
-                        class="h-full w-full object-cover"
-                    />
+                <div
+                    class="relative bg-surface transition-colors duration-300 ease-out group-hover:bg-surface-variant/25"
+                >
+                    <button
+                        type="button"
+                        onclick={() => toggleProject(i)}
+                        aria-expanded={expanded}
+                        aria-controls={`project-panel-${i}`}
+                        class="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    >
+                        <span class="sr-only">
+                            {expanded ? $_('projects.hideDetails') : $_('projects.showDetails')}
+                            — {$_(project.taglineKey)}
+                        </span>
+                    </button>
+
+                    <div
+                        class="pointer-events-none relative z-[1] grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 p-3.5 sm:flex sm:gap-4 sm:p-4"
+                    >
+                        <div
+                            class="col-start-1 row-start-1 h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-outline/20 bg-surface-variant sm:col-auto sm:row-auto"
+                        >
+                            <img
+                                src={project.img}
+                                width="88"
+                                height="88"
+                                loading="lazy"
+                                alt=""
+                                aria-hidden="true"
+                                class="h-full w-full object-cover"
+                            />
+                        </div>
+
+                        <div
+                            class="col-start-2 col-end-4 row-start-1 min-w-0 text-left sm:col-auto sm:row-auto sm:flex-1"
+                        >
+                            <h3
+                                class="text-base font-semibold leading-snug text-on-surface sm:text-lg"
+                            >
+                                <T label={project.taglineKey} />
+                            </h3>
+                            <p
+                                class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-on-surface-variant sm:text-xs"
+                            >
+                                <span class="font-mono uppercase tracking-[0.14em]"
+                                    >{project.name}</span
+                                >
+                                {#each project.tags as tag}
+                                    <span class="h-1 w-1 rounded-full bg-outline" aria-hidden="true"
+                                    ></span>
+                                    <span>{tag}</span>
+                                {/each}
+                            </p>
+                        </div>
+
+                        <div
+                            class="pointer-events-auto relative z-[2] col-start-2 row-start-2 flex shrink-0 items-center justify-self-end gap-2 sm:col-auto sm:row-auto sm:justify-self-auto"
+                        >
+                            <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`GitHub — ${$_(project.taglineKey)}`}
+                                class="rounded-full border border-outline/30 px-3 py-1.5 text-xs font-medium text-on-surface-variant transition-colors duration-300 ease-out hover:bg-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 sm:text-sm"
+                            >
+                                GitHub
+                            </a>
+
+                            <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${$_('projects.live')} — ${$_(project.taglineKey)}`}
+                                class="rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-white transition-colors duration-300 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-slate-200 dark:text-slate-900 sm:px-4 sm:text-sm"
+                            >
+                                <T label="projects.live" />
+                            </a>
+                        </div>
+
+                        <DownSmallRegular
+                            size={20}
+                            class={`col-start-3 row-start-2 justify-self-end shrink-0 text-on-surface-variant transition-transform duration-300 ease-out motion-reduce:transition-none sm:col-auto sm:row-auto sm:justify-self-auto ${
+                                expanded ? 'rotate-180' : ''
+                            }`}
+                        />
+                    </div>
                 </div>
 
-                <div class="flex flex-1 flex-col p-5 text-center">
-                    <div class="flex items-center justify-center gap-1">
-                        <h3 class="text-lg font-semibold text-on-surface">
-                            <T label={project.titleKey} />
-                        </h3>
-
-                        <button
-                            type="button"
-                            onclick={() => toggleProject(i)}
-                            aria-expanded={expanded}
-                            aria-controls="project-details"
-                            aria-label={expanded
-                                ? $_('projects.hideDetails')
-                                : $_('projects.showDetails')}
-                            title={expanded
-                                ? $_('projects.hideDetails')
-                                : $_('projects.showDetails')}
-                            class="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-300 ease-out hover:bg-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex"
+                <div
+                    id={`project-panel-${i}`}
+                    class="grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none"
+                    style={`grid-template-rows: ${expanded ? '1fr' : '0fr'};`}
+                    aria-hidden={!expanded}
+                >
+                    <div class="min-h-0 overflow-hidden">
+                        <div
+                            class={`border-t border-outline/20 bg-surface-variant/60 px-4 pb-5 pt-4 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:px-6 sm:pb-6 sm:pt-5 ${
+                                expanded ? 'opacity-100' : 'opacity-0'
+                            }`}
+                            inert={!expanded}
                         >
-                            {#if expanded}
-                                <FullscreenExitRegular size={20} />
-                            {:else}
-                                <FullscreenRegular size={20} />
-                            {/if}
-                        </button>
-                    </div>
-
-                    <div class="mt-auto flex justify-center gap-3 pt-5">
-                        <button
-                            type="button"
-                            class="rounded-full border border-outline/20 px-4 py-2 text-sm font-medium
-                     text-on-surface-variant transition-colors duration-300 ease-out
-                     hover:bg-surface-variant hover:text-on-surface
-                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                            onclick={() => window.open(project.github, '_blank')}
-                        >
-                            GitHub
-                        </button>
-
-                        <button
-                            type="button"
-                            class="rounded-full bg-primary dark:bg-slate-200 px-4 py-2 text-sm font-medium text-white dark:text-slate-900 transition-colors duration-300 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                            onclick={() => window.open(project.live, '_blank')}
-                        >
-                            <T label="projects.live" />
-                        </button>
+                            <div class="grid gap-5 text-left md:grid-cols-2 md:gap-8">
+                                <div>
+                                    <h4
+                                        class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                                    >
+                                        <T label="projects.whatItDoes" />
+                                    </h4>
+                                    <p
+                                        class="mt-1.5 text-sm leading-relaxed text-on-surface-variant"
+                                    >
+                                        <T label={project.detailsKey} />
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4
+                                        class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                                    >
+                                        <T label="projects.howItsMade" />
+                                    </h4>
+                                    <p
+                                        class="mt-1.5 text-sm leading-relaxed text-on-surface-variant"
+                                    >
+                                        {#if project.implementationKey}
+                                            <T label={project.implementationKey} />
+                                        {:else}
+                                            <T label="projects.detailsPlaceholder" />
+                                        {/if}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </article>
         {/each}
-        {#if expandedProject}
-            <div
-                transition:reveal={{ origin: revealOrigin, duration: 300 }}
-                class="pointer-events-none absolute inset-0 z-10 grid grid-cols-1 grid-rows-3 gap-6 sm:grid-cols-2 sm:grid-rows-2 lg:hidden"
-            >
-                {#each [0, 1, 2] as cell}
-                    {#if cell === expandedIndex}
-                        <div></div>
-                    {:else}
-                        {@const rank = filledCells.indexOf(cell)}
-                        <div
-                            class="pointer-events-auto flex flex-col justify-center gap-3 rounded-2xl border border-outline/20 bg-surface p-5 text-left shadow-md"
-                        >
-                            {#if rank === 0}
-                                {@render sectionBody(expandedProject, 'what')}
-                            {:else}
-                                {@render sectionBody(expandedProject, 'how')}
-                            {/if}
-                        </div>
-                    {/if}
-                {/each}
-            </div>
-            <div
-                id="project-details"
-                transition:reveal={{ origin: revealOrigin, duration: 300 }}
-                class="pointer-events-none absolute inset-0 z-10 hidden gap-6 lg:grid lg:grid-cols-3 lg:grid-rows-1"
-            >
-                {#if expandedIndex === 1}
-                    <div
-                        class="pointer-events-auto flex flex-col justify-center rounded-2xl border border-outline/20 bg-surface p-5 text-left shadow-md"
-                    >
-                        {@render sectionBody(expandedProject, 'what')}
-                    </div>
-                    <div></div>
-                    <div
-                        class="pointer-events-auto col-start-3 flex flex-col justify-center gap-3 rounded-2xl border border-outline/20 bg-surface p-5 text-left shadow-md"
-                    >
-                        {@render sectionBody(expandedProject, 'how')}
-                    </div>
-                {:else}
-                    <div
-                        class={`pointer-events-auto grid grid-cols-2 content-center gap-6 rounded-2xl border border-outline/20 bg-surface p-6 text-left shadow-md ${expandedIndex === 0 ? 'col-start-2 col-end-4' : 'col-start-1 col-end-3'}`}
-                    >
-                        {@render sectionBody(expandedProject, 'what')}
-                        {@render sectionBody(expandedProject, 'how')}
-                    </div>
-                {/if}
-            </div>
-        {/if}
     </div>
 </section>
 
